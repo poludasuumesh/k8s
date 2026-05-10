@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: cont-a
-          image: poludasuumesh/pipeline:love
+          image: poludasuumesh/pipeline:water
           ports:
             - containerPort: 80
 
