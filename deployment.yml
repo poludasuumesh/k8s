@@ -1,0 +1,35 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: d-1
+  namespace: dev
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      dev: lock
+  template:
+    metadata:
+      labels:
+        dev: lock
+    spec:
+      containers:
+        - name: cont-a
+          image: httpd
+          ports:
+            - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc-1
+  namespace: dev
+spec:
+  type: NodePort
+  selector:
+    dev: lock
+  ports:
+    - port: 80
+      targetPort: 80
