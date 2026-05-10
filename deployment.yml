@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: cont-a
-          image: httpd
+          image: poludasuumesh/pipeline:love
           ports:
             - containerPort: 80
 
